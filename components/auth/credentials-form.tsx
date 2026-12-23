@@ -72,6 +72,14 @@ export function CredentialsForm({ mode }: { mode: keyof typeof COPY }) {
           hint={mode === "register" ? "At least 8 characters" : undefined}
           required
         />
+        {mode === "login" && (
+          <Link
+            href="/reset-password"
+            className="-mt-2 w-fit text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          >
+            Forgot your password?
+          </Link>
+        )}
         <FormError error={mutation.error} />
         <SubmitButton
           pending={mutation.isPending || mutation.isSuccess}

@@ -10,7 +10,7 @@ import {
 import axios from "axios"
 
 import { api, ApiError } from "@/lib/api"
-import { setApiKey, setToken, useToken } from "@/lib/session"
+import { clearSession, setApiKey, setToken, useToken } from "@/lib/session"
 import type {
   ApiKey,
   ApiResponse,
@@ -98,6 +98,20 @@ export const useResendCode = () =>
   useMutation({
     mutationFn: (email: string) =>
       post<{ message: string }>("/auth/resend-verification", { email }),
+  })
+
+export const useRequestPasswordReset = () =>
+  useMutation({
+    mutationFn: (email: string) =>
+      post<{ message: string }>("/auth/forgot-password", { email }),
+  })
+
+export const useResetPassword = () =>
+  useMutation({
+    mutationFn: (body: { token: string; new_password: string }) =>
+      post<{ message: string }>("/auth/reset-password", body),
+    // The API rejects every login made before the change, including this browser's
+    onSuccess: clearSession,
   })
 
 // --- projects and API keys ---------------------------------------------------
