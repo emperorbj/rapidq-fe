@@ -1,0 +1,12 @@
+{
+  "name": "rapidq",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npx -y @yarnpkg/cli-dist@4.18.1 install --immutable",
+    "build": "npx -y @aws-amplifygen3/adapter-nextjs@1.1.1 && node scripts/split-amplify-routes.mjs",
+    "output_directory": ".amplify"
+  }
+}

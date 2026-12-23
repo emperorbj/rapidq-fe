@@ -10,8 +10,9 @@ cp .env.example .env.local   # set API_URL if the API isn't on http://127.0.0.1:
 yarn dev
 ```
 
-Next.js proxies `/api/*` to `API_URL`, so the API needs no CORS setup for this app.
-`API_URL` is read when the dev server starts, and at build time in production.
+In development, Next.js proxies `/api/*` to `API_URL`, so the API needs no CORS setup.
+
+In production, set `NEXT_PUBLIC_API_URL` to the API's public address before building. The browser then calls the API directly, so the site's origin must be in the API's `CORS_ORIGINS` and in the S3 bucket's CORS rule.
 
 File uploads go straight from the browser to S3. The bucket needs a CORS rule that
 allows `POST` from this site's origin.
@@ -33,3 +34,19 @@ allows `POST` from this site's origin.
 ```bash
 yarn typecheck && yarn lint && yarn build
 ```
+
+## Deploying
+
+The site runs on AWS Amplify Gen 3 (app `rapidq`, `eu-north-1`), configured in `amplify.jsonc`.
+
+- Pushing to `main` updates the live site, https://rapidq.amplify.app.
+- Pushing any other branch updates the preview.
+
+To deploy a preview from your computer, uncommitted changes included:
+
+```bash
+export AWS_PROFILE=your-profile AWS_REGION=eu-north-1
+aws amplifygen3 deploy
+```
+
+Change `NEXT_PUBLIC_API_URL` with `aws amplifygen3 var set`, then deploy again.

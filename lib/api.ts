@@ -37,7 +37,14 @@ function describe(error: AxiosError<{ detail?: string | ValidationItem[] }>) {
   return `Request failed with status ${error.response.status}.`
 }
 
-export const api = axios.create({ baseURL: "/api/v1", timeout: 30_000 })
+// Deployed, the browser calls the API directly so its per-IP login limits see each user's own
+// address. Without the variable (local development), Next.js proxies /api to API_URL.
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "/api").replace(/\/$/, "")
+
+export const api = axios.create({
+  baseURL: `${API_BASE}/v1`,
+  timeout: 30_000,
+})
 
 api.interceptors.request.use((config) => {
   // Calls made with a project API key must not also carry the login token
