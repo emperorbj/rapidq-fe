@@ -124,8 +124,10 @@ void main() {
   float alpha = edge * vFade * presence * glow * uStrength * mix(0.55, 1.1, clamp(vDepth - 0.5, 0.0, 1.0));
   vec3 lit = colour + (vec3(1.0) - colour) * (head * 0.7 + worker * 0.12) * (1.0 - uLight);
   alpha = clamp(alpha, 0.0, 1.0);
-  // On dark, light adds up; on light, colours sit on the page like ink
-  gl_FragColor = vec4(lit * alpha, alpha * uLight);
+  // On dark, light adds up; on light, colours sit on the page like ink. Opacity must never be
+  // lower than the colour: browsers may treat colour with no opacity as invisible.
+  vec3 ink = lit * alpha;
+  gl_FragColor = vec4(ink, mix(max(ink.r, max(ink.g, ink.b)), alpha, uLight));
 }`
 
 type Rgb = [number, number, number]
