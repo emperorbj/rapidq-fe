@@ -191,12 +191,18 @@ export interface JobStreamProps {
   className?: string
 }
 
-/** Decorative. Pauses off screen and holds still when reduced motion is on. */
+/**
+ * Decorative. Pauses off screen and holds still when reduced motion is on.
+ * Without WebGL (switched off, blocked, or lost) it shows a still picture instead.
+ */
 export function JobStream({ className, ...props }: JobStreamProps) {
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const settings = React.useRef(props)
   const { resolvedTheme } = useTheme()
   const isLight = resolvedTheme === "light"
+  const [failed, setFailed] = React.useState(false)
+  // Counts up when the browser gives WebGL back, to start again on a new canvas
+  const [attempt, setAttempt] = React.useState(0)
 
   React.useEffect(() => {
     settings.current = props
@@ -204,10 +210,13 @@ export function JobStream({ className, ...props }: JobStreamProps) {
 
   React.useEffect(() => {
     const canvas = canvasRef.current
-    const gl = canvas?.getContext("webgl", { alpha: true, antialias: true })
-    if (!canvas || !gl) return
-    const program = compile(gl)
-    if (!program) return
+    if (!canvas) return
+    const gl = canvas.getContext("webgl", { alpha: true, antialias: true })
+    const program = gl && compile(gl)
+    if (!gl || !program) {
+      setFailed(true)
+      return
+    }
 
     const geometry = buildGeometry()
     const buffer = gl.createBuffer()
@@ -285,6 +294,20 @@ export function JobStream({ className, ...props }: JobStreamProps) {
       pointer.toY = (event.clientY / window.innerHeight) * 2 - 1
     }
 
+    function onLost(event: Event) {
+      // Without this the browser never offers the context back
+      event.preventDefault()
+      cancelAnimationFrame(frame)
+      setFailed(true)
+    }
+
+    function onRestored() {
+      setFailed(false)
+      setAttempt((n) => n + 1)
+    }
+
+    canvas.addEventListener("webglcontextlost", onLost)
+    canvas.addEventListener("webglcontextrestored", onRestored)
     const resizer = new ResizeObserver(resize)
     resizer.observe(canvas)
     const watcher = new IntersectionObserver(([entry]) => {
@@ -302,18 +325,38 @@ export function JobStream({ className, ...props }: JobStreamProps) {
       resizer.disconnect()
       watcher.disconnect()
       window.removeEventListener("pointermove", onPointer)
+      canvas.removeEventListener("webglcontextlost", onLost)
+      canvas.removeEventListener("webglcontextrestored", onRestored)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
     }
-  }, [isLight])
+  }, [isLight, attempt])
 
   return (
-    <canvas
-      // A context keeps its blend mode and colours, so a theme change starts a new canvas
-      key={String(isLight)}
-      ref={canvasRef}
-      aria-hidden
-      className={cn("pointer-events-none block size-full", className)}
-    />
+    <>
+      <canvas
+        // A context keeps its blend mode and colours, so a theme change starts a new canvas
+        key={`${isLight}-${attempt}`}
+        ref={canvasRef}
+        aria-hidden
+        className={cn(
+          "pointer-events-none block size-full",
+          className,
+          // Still laid out, so the browser can restore it
+          failed && "invisible absolute inset-0"
+        )}
+      />
+      {failed && (
+        // eslint-disable-next-line @next/next/no-img-element -- decorative, already sized and compressed
+        <img
+          src={isLight ? "/stream-light.webp" : "/stream-dark.webp"}
+          alt=""
+          className={cn(
+            "pointer-events-none block size-full object-cover object-[65%_50%]",
+            className
+          )}
+        />
+      )}
+    </>
   )
 }
