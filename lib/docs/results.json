@@ -1,0 +1,275 @@
+{
+  "echo": {
+    "steps": 1,
+    "message": "hello rapidq",
+    "slept_seconds": 2
+  },
+  "process_csv": {
+    "rows": 3,
+    "valid": true,
+    "errors": [],
+    "columns": [
+      {
+        "max": null,
+        "min": null,
+        "name": "email",
+        "type": "text",
+        "filled": 3,
+        "missing": 0,
+        "examples": ["ama@example.com", "kofi@example.com", "esi@example.com"]
+      },
+      {
+        "max": "2026-12-01",
+        "min": "2026-11-02",
+        "name": "signed_up",
+        "type": "date",
+        "filled": 3,
+        "missing": 0,
+        "examples": ["2026-11-02", "2026-11-09", "2026-12-01"]
+      },
+      {
+        "max": null,
+        "min": null,
+        "name": "plan",
+        "type": "text",
+        "filled": 2,
+        "missing": 1,
+        "examples": ["pro", "free"]
+      }
+    ],
+    "error_count": 0
+  },
+  "process_excel": {
+    "rows": 2,
+    "sheet": "Stock",
+    "valid": true,
+    "errors": [],
+    "sheets": ["Stock"],
+    "columns": [
+      {
+        "max": null,
+        "min": null,
+        "name": "sku",
+        "type": "text",
+        "filled": 2,
+        "missing": 0,
+        "examples": ["A3-M", "A4-G"]
+      },
+      {
+        "max": 18.5,
+        "min": 12,
+        "name": "price",
+        "type": "number",
+        "filled": 2,
+        "missing": 0,
+        "examples": ["18.5", "12"]
+      },
+      {
+        "max": 120,
+        "min": 80,
+        "name": "on_hand",
+        "type": "integer",
+        "filled": 2,
+        "missing": 0,
+        "examples": ["120", "80"]
+      }
+    ],
+    "error_count": 0
+  },
+  "detect_missing_values": {
+    "rows": 3,
+    "columns": [
+      {
+        "name": "email",
+        "missing": 0,
+        "missing_percent": 0
+      },
+      {
+        "name": "signed_up",
+        "missing": 0,
+        "missing_percent": 0
+      },
+      {
+        "name": "plan",
+        "missing": 1,
+        "missing_percent": 33.33
+      }
+    ],
+    "output_key": "PROJECT_ID/JOB_ID/cleaned.csv",
+    "complete_rows": 2,
+    "rows_with_missing": 1,
+    "rows_with_missing_listed": [3]
+  },
+  "extract_document_text": {
+    "pages": {
+      "last": 1,
+      "first": 1
+    },
+    "preview": "Page 1\nStock count, week 51\nSummary\nTwo lines are below their reorder level.\nItem On hand Reorder at\nMatte A3 120 200\nGloss A4 80 150",
+    "characters": 133,
+    "output_key": "PROJECT_ID/JOB_ID/text.txt",
+    "page_count": 1,
+    "pages_without_text": [],
+    "characters_per_page": [133]
+  },
+  "extract_document_metadata": {
+    "title": "Stock count, week 51",
+    "author": "",
+    "created": "2026-12-23T13:32:50+01:00",
+    "creator": "(unspecified)",
+    "subject": "(unspecified)",
+    "modified": "2026-12-23T13:32:50+01:00",
+    "producer": "ReportLab PDF Library - (opensource)",
+    "readable": true,
+    "encrypted": false,
+    "page_count": 1,
+    "pdf_version": "1.4",
+    "has_form_fields": false,
+    "first_page_size_points": {
+      "width": 595.28,
+      "height": 841.89
+    }
+  },
+  "generate_invoice": {
+    "pages": 1,
+    "totals": {
+      "tax": "111.00",
+      "total": "911.00",
+      "currency": "GHS",
+      "subtotal": "800.00"
+    },
+    "output_key": "PROJECT_ID/JOB_ID/invoice.pdf",
+    "size_bytes": 2462
+  },
+  "generate_pdf_report": {
+    "pages": 1,
+    "output_key": "PROJECT_ID/JOB_ID/report.pdf",
+    "size_bytes": 2010
+  },
+  "generate_receipt": {
+    "pages": 1,
+    "totals": {
+      "tax": "111.00",
+      "total": "911.00",
+      "currency": "GHS",
+      "subtotal": "800.00"
+    },
+    "output_key": "PROJECT_ID/JOB_ID/receipt.pdf",
+    "size_bytes": 2551
+  },
+  "generate_excel_report": {
+    "sheets": [
+      {
+        "name": "Sales",
+        "rows": 3
+      }
+    ],
+    "output_key": "PROJECT_ID/JOB_ID/report.xlsx",
+    "size_bytes": 6647
+  },
+  "generate_csv_report": {
+    "rows": 2,
+    "output_key": "PROJECT_ID/JOB_ID/report.csv",
+    "size_bytes": 38,
+    "escaped_cells": 0
+  },
+  "generate_word_document": {
+    "template": null,
+    "output_key": "PROJECT_ID/JOB_ID/document.docx",
+    "size_bytes": 36668
+  },
+  "generate_offer_letter": {
+    "template": "built-in",
+    "output_key": "PROJECT_ID/JOB_ID/offer_letter.docx",
+    "size_bytes": 39036
+  },
+  "generate_employment_contract": {
+    "template": "built-in",
+    "output_key": "PROJECT_ID/JOB_ID/employment_contract.docx",
+    "size_bytes": 39312
+  },
+  "compress_image": {
+    "width": 2400,
+    "format": "jpeg",
+    "height": 1600,
+    "output_key": "PROJECT_ID/JOB_ID/compressed.jpg",
+    "size_bytes": 1558375,
+    "original_bytes": 2597830,
+    "reduction_percent": 40
+  },
+  "resize_image": {
+    "width": 1200,
+    "format": "jpeg",
+    "height": 800,
+    "original": {
+      "width": 2400,
+      "height": 1600
+    },
+    "output_key": "PROJECT_ID/JOB_ID/resized.jpg",
+    "size_bytes": 360942
+  },
+  "convert_image": {
+    "width": 2400,
+    "format": "webp",
+    "height": 1600,
+    "output_key": "PROJECT_ID/JOB_ID/converted.webp",
+    "size_bytes": 2017806,
+    "source_format": "jpeg"
+  },
+  "generate_thumbnail": {
+    "original": {
+      "width": 2400,
+      "height": 1600
+    },
+    "thumbnails": [
+      {
+        "size": 128,
+        "width": 128,
+        "format": "webp",
+        "height": 128,
+        "output_key": "PROJECT_ID/JOB_ID/thumbnail_128x128.webp",
+        "size_bytes": 1052
+      },
+      {
+        "size": 256,
+        "width": 256,
+        "format": "webp",
+        "height": 256,
+        "output_key": "PROJECT_ID/JOB_ID/thumbnail_256x256.webp",
+        "size_bytes": 11962
+      },
+      {
+        "size": 512,
+        "width": 512,
+        "format": "webp",
+        "height": 512,
+        "output_key": "PROJECT_ID/JOB_ID/thumbnail_512x512.webp",
+        "size_bytes": 81592
+      }
+    ]
+  },
+  "send_email": {
+    "email": "ama@example.com",
+    "status": "sent",
+    "message_id": "<202612231300.1@smtp-relay.example>"
+  },
+  "send_bulk_email": {
+    "sent": 2,
+    "total": 2,
+    "failed": 0,
+    "skipped": 0,
+    "unknown": 0,
+    "recipients": [
+      {
+        "email": "ama@example.com",
+        "status": "sent",
+        "message_id": "<202612231300.1@smtp-relay.example>"
+      },
+      {
+        "email": "kofi@example.com",
+        "status": "sent",
+        "message_id": "<202612231300.1@smtp-relay.example>"
+      }
+    ]
+  }
+}
